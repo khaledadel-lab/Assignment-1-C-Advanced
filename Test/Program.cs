@@ -95,23 +95,36 @@ namespace Test
         #endregion
 
         #region Question8
-        // Q8: What is the 'class' constraint? Write an example.
-        //Restricts T to reference types (classes, interfaces, arrays).
+        //// Q8: What is the 'class' constraint? Write an example.
+        ////Restricts T to reference types (classes, interfaces, arrays).
 
-        class Container<T> where T : class
+        //class Container<T> where T : class
+        //{
+
+        //    private List<T> items = new List<T>();
+        //    public void Add(T item)
+        //    {
+        //        items.Add(item);
+        //    }
+
+        //    public T Get(int index)
+        //    {
+        //        return items[index];
+        //    }
+
+        //} 
+        #endregion
+
+        #region Question9
+        //Q9: What is the 'new()' constraint? Write an example.
+        //Requires T to have a public parameterless constructor so instances can be created using new T().
+
+        public class Factory<T> where T : new()
         {
-
-            private List<T> items = new List<T>();
-            public void Add(T item)
+            public T CreateInstance()
             {
-                items.Add(item);
+                return new T();
             }
-
-            public T Get(int index)
-            {
-                return items[index];
-            }
-
         } 
         #endregion
         static void Main(string[] args)
