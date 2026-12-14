@@ -129,14 +129,32 @@ namespace Test
         #endregion
 
         #region Question10
-        //Q10: What is the interface constraint? Write an example.
-        //Requires T to implement a specific interface.
+        ////Q10: What is the interface constraint? Write an example.
+        ////Requires T to implement a specific interface.
 
-        public class Sorter<T> where T : IComparable<T>
+        //public class Sorter<T> where T : IComparable<T>
+        //{
+        //    public int Compare(T x, T y)
+        //    {
+        //        return x.CompareTo(y);
+        //    }
+        //} 
+        #endregion
+
+        #region Question11
+        //Q11: What is the base class constraint? Write an example.
+        //Requires T to be or inherit from a specific base class.
+
+        public class Entity
         {
-            public int Compare(T x, T y)
+            public int Id { get; set; }
+        }
+
+        public class EntityService<T> where T : Entity
+        {
+            public void PrintId(T item)
             {
-                return x.CompareTo(y);
+                Console.WriteLine(item.Id);
             }
         } 
         #endregion
