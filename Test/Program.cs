@@ -145,10 +145,10 @@ namespace Test
         ////Q11: What is the base class constraint? Write an example.
         ////Requires T to be or inherit from a specific base class.
 
-        public class Entity
-        {
-            public int Id { get; set; }
-        }
+        //public class Entity
+        //{
+        //    public int Id { get; set; }
+        //}
 
         //public class EntityService<T> where T : Entity
         //{
@@ -160,16 +160,21 @@ namespace Test
         #endregion
 
         #region Question12
-        //Q12: How do you apply multiple constraints? Write an example.
-        //Combine constraints with commas after where T : (primary constraint first, interfaces next, and new () last).
+        ////Q12: How do you apply multiple constraints? Write an example.
+        ////Combine constraints with commas after where T : (primary constraint first, interfaces next, and new () last).
 
-        public class Manager<T> where T : Entity, IComparable<T>, new()
-        {
-            public T CreateDefault()
-            {
-                return new T();
-            }
-        } 
+        //public class Manager<T> where T : Entity, IComparable<T>, new()
+        //{
+        //    public T CreateDefault()
+        //    {
+        //        return new T();
+        //    }
+        //} 
+        #endregion
+
+        #region Question13
+        //Q13: What does the 'default' keyword do in generics?
+        //Returns null for reference types and zero false for value types when the exact type of T is unknown. 
         #endregion
         static void Main(string[] args)
         {
