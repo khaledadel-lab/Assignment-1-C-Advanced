@@ -1,4 +1,6 @@
-﻿namespace Test
+﻿using static System.Runtime.InteropServices.JavaScript.JSType;
+
+namespace Test
 {
     internal class Program
     {
@@ -22,21 +24,33 @@
         #endregion
 
         #region Question3
-        public class Pair<TKey, TValue>
-        {
+        //public class Pair<TKey, TValue>
+        //{
 
-            public TKey Key { get; set; }
-            public TValue Value { get; set; }
+        //    public TKey Key { get; set; }
+        //    public TValue Value { get; set; }
 
-            public Pair(TKey key, TValue value)
-            {
-                Key = key;
-                Value = value;
-            }
+        //    public Pair(TKey key, TValue value)
+        //    {
+        //        Key = key;
+        //        Value = value;
+        //    }
 
-        } 
+        //} 
         #endregion
 
+        #region Question4
+        //Q4: What is a generic method? Write Swap < T > method.
+        //A method declared with its own type parameter (< T >) so it can operate on different data types.
+
+        public static void Swap<T>(ref T a, ref T b)
+        {
+            T temp = a;
+            a = b;
+            b = temp;
+        }
+
+        #endregion
         static void Main(string[] args)
         {
             #region َQuestion1
@@ -45,7 +59,7 @@
             //Used for type safety, performance (no boxing/unboxing) and code reusability. 
             #endregion
 
-
+        
         }
     }
 }
