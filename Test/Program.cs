@@ -69,6 +69,27 @@ namespace Test
             void Add(T item);
             void Delete(T item);
             T GetById(int id);
+        }
+        #endregion
+
+        #region Question7
+        //Q7: What is the 'struct' constraint? Write an example.
+        //Restricts T to non-nullable value types( int, double, struct).
+
+        class Container<T> where T : struct
+        {
+
+            private List<T> items = new List<T>();
+            public void Add(T item)
+            {
+                items.Add(item);
+            }
+
+            public T Get(int index)
+            {
+                return items[index];
+            }
+
         } 
         #endregion
         static void Main(string[] args)
