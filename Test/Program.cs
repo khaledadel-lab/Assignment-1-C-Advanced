@@ -116,14 +116,27 @@ namespace Test
         #endregion
 
         #region Question9
-        //Q9: What is the 'new()' constraint? Write an example.
-        //Requires T to have a public parameterless constructor so instances can be created using new T().
+        ////Q9: What is the 'new()' constraint? Write an example.
+        ////Requires T to have a public parameterless constructor so instances can be created using new T().
 
-        public class Factory<T> where T : new()
+        //public class Factory<T> where T : new()
+        //{
+        //    public T CreateInstance()
+        //    {
+        //        return new T();
+        //    }
+        //} 
+        #endregion
+
+        #region Question10
+        //Q10: What is the interface constraint? Write an example.
+        //Requires T to implement a specific interface.
+
+        public class Sorter<T> where T : IComparable<T>
         {
-            public T CreateInstance()
+            public int Compare(T x, T y)
             {
-                return new T();
+                return x.CompareTo(y);
             }
         } 
         #endregion
