@@ -4,18 +4,34 @@
     {
 
         #region Question2
-        class Container<T>
+        //class Container<T>
+        //{
+
+        //    private List<T> items = new List<T>();
+        //    public void Add(T item)
+        //    {
+        //        items.Add(item);
+        //    }
+
+        //    public T Get(int index)
+        //    {
+        //        return items[index];
+        //    }
+
+        //} 
+        #endregion
+
+        #region Question3
+        public class Pair<TKey, TValue>
         {
 
-            private List<T> items = new List<T>();
-            public void Add(T item)
-            {
-                items.Add(item);
-            }
+            public TKey Key { get; set; }
+            public TValue Value { get; set; }
 
-            public T Get(int index)
+            public Pair(TKey key, TValue value)
             {
-                return items[index];
+                Key = key;
+                Value = value;
             }
 
         } 
