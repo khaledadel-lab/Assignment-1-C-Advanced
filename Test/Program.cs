@@ -142,19 +142,32 @@ namespace Test
         #endregion
 
         #region Question11
-        //Q11: What is the base class constraint? Write an example.
-        //Requires T to be or inherit from a specific base class.
+        ////Q11: What is the base class constraint? Write an example.
+        ////Requires T to be or inherit from a specific base class.
 
         public class Entity
         {
             public int Id { get; set; }
         }
 
-        public class EntityService<T> where T : Entity
+        //public class EntityService<T> where T : Entity
+        //{
+        //    public void PrintId(T item)
+        //    {
+        //        Console.WriteLine(item.Id);
+        //    }
+        //} 
+        #endregion
+
+        #region Question12
+        //Q12: How do you apply multiple constraints? Write an example.
+        //Combine constraints with commas after where T : (primary constraint first, interfaces next, and new () last).
+
+        public class Manager<T> where T : Entity, IComparable<T>, new()
         {
-            public void PrintId(T item)
+            public T CreateDefault()
             {
-                Console.WriteLine(item.Id);
+                return new T();
             }
         } 
         #endregion
