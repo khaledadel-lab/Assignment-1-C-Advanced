@@ -40,16 +40,23 @@ namespace Test
         #endregion
 
         #region Question4
-        //Q4: What is a generic method? Write Swap < T > method.
-        //A method declared with its own type parameter (< T >) so it can operate on different data types.
+        ////Q4: What is a generic method? Write Swap < T > method.
+        ////A method declared with its own type parameter (< T >) so it can operate on different data types.
 
-        public static void Swap<T>(ref T a, ref T b)
+        //public static void Swap<T>(ref T a, ref T b)
+        //{
+        //    T temp = a;
+        //    a = b;
+        //    b = temp;
+        //}
+
+        #endregion
+
+        #region Question5
+        public static T FindMax<T>(T a, T b) where T : IComparable
         {
-            T temp = a;
-            a = b;
-            b = temp;
-        }
-
+            return a.CompareTo(b) > 0 ? a : b;
+        } 
         #endregion
         static void Main(string[] args)
         {
@@ -59,7 +66,8 @@ namespace Test
             //Used for type safety, performance (no boxing/unboxing) and code reusability. 
             #endregion
 
-        
+            
+
         }
     }
 }
