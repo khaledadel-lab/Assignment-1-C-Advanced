@@ -1,4 +1,5 @@
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
+﻿using System.Reflection.Metadata;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Test
 {
@@ -53,9 +54,21 @@ namespace Test
         #endregion
 
         #region Question5
-        public static T FindMax<T>(T a, T b) where T : IComparable
+        //public static T FindMax<T>(T a, T b) where T : IComparable
+        //{
+        //    return a.CompareTo(b) > 0 ? a : b;
+        //} 
+        #endregion
+
+        #region Question6
+        //Q6: What is a generic interface? Write IRepository<T>.
+        //An interface defined with type parameters(<T>) so implementing classes specify the exact entity type they handle.
+
+        interface IRepository<T>
         {
-            return a.CompareTo(b) > 0 ? a : b;
+            void Add(T item);
+            void Delete(T item);
+            T GetById(int id);
         } 
         #endregion
         static void Main(string[] args)
