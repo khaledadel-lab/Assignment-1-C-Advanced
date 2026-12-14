@@ -1,4 +1,5 @@
-﻿using System.Reflection.Metadata;
+﻿using System.Data;
+using System.Reflection.Metadata;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Test
@@ -73,10 +74,31 @@ namespace Test
         #endregion
 
         #region Question7
-        //Q7: What is the 'struct' constraint? Write an example.
-        //Restricts T to non-nullable value types( int, double, struct).
+        ////Q7: What is the 'struct' constraint? Write an example.
+        ////Restricts T to non-nullable value types( int, double, struct).
 
-        class Container<T> where T : struct
+        //class Container<T> where T : struct
+        //{
+
+        //    private List<T> items = new List<T>();
+        //    public void Add(T item)
+        //    {
+        //        items.Add(item);
+        //    }
+
+        //    public T Get(int index)
+        //    {
+        //        return items[index];
+        //    }
+
+        //} 
+        #endregion
+
+        #region Question8
+        // Q8: What is the 'class' constraint? Write an example.
+        //Restricts T to reference types (classes, interfaces, arrays).
+
+        class Container<T> where T : class
         {
 
             private List<T> items = new List<T>();
